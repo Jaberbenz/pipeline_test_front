@@ -17,6 +17,17 @@ pipeline {
             }
         }
 
+        stage('Lint') {
+            steps {
+                sh '''
+                    docker run --rm \
+                        -v $(pwd):/app \
+                        -w /app \
+                        node:20-alpine sh -c "npm ci && npm run lint"
+                '''
+            }
+        }
+
         stage('Build DEV') {
             when { branch 'dev' }
             steps {
