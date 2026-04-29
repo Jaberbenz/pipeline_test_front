@@ -131,6 +131,23 @@ pipeline {
     post {
         always {
             sh 'docker rmi $IMAGE_NAME:$IMAGE_TAG || true'
+            sh '''
+                cat > build-report.txt << EOF
+================================================
+  BUILD REPORT - frontend-crisisview
+================================================
+  Job         : $JOB_NAME
+  Build       : #$BUILD_NUMBER
+  Branch      : $GIT_BRANCH
+  Commit      : $GIT_COMMIT
+  Date        : $(date '+%Y-%m-%d %H:%M:%S')
+  Status      : $currentBuild.currentResult
+  Image       : $IMAGE_NAME:$IMAGE_TAG
+  Duration    : ${currentBuild.durationString}
+================================================
+EOF
+            '''
+            archiveArtifacts artifacts: 'build-report.txt', fingerprint: true
         }
     }
 }
