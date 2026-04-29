@@ -23,7 +23,7 @@ pipeline {
                     docker run --rm \
                         -v $(pwd):/app \
                         -w /app \
-                        node:20-alpine sh -c "npm ci && npm run lint"
+                        node:20-alpine sh -c "npm install && npm run lint"
                 '''
             }
         }
@@ -131,22 +131,21 @@ pipeline {
     post {
         always {
             sh 'docker rmi $IMAGE_NAME:$IMAGE_TAG || true'
-            sh '''
-                cat > build-report.txt << EOF
-================================================
+            script {
+                writeFile file: 'build-report.txt', text: """================================================
   BUILD REPORT - frontend-crisisview
 ================================================
-  Job         : $JOB_NAME
-  Build       : #$BUILD_NUMBER
-  Branch      : $GIT_BRANCH
-  Commit      : $GIT_COMMIT
-  Date        : $(date '+%Y-%m-%d %H:%M:%S')
-  Status      : $currentBuild.currentResult
-  Image       : $IMAGE_NAME:$IMAGE_TAG
+  Job         : ${env.JOB_NAME}
+  Build       : #${env.BUILD_NUMBER}
+  Branch      : ${env.GIT_BRANCH}
+  Commit      : ${env.GIT_COMMIT}
+  Date        : ${new Date().format('yyyy-MM-dd HH:mm:ss')}
+  Status      : ${currentBuild.currentResult}
+  Image       : ${env.IMAGE_NAME}:${env.IMAGE_TAG}
   Duration    : ${currentBuild.durationString}
 ================================================
-EOF
-            '''
+"""
+            }
             archiveArtifacts artifacts: 'build-report.txt', fingerprint: true
         }
     }
