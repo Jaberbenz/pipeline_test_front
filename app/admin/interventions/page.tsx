@@ -20,9 +20,9 @@ type Incident = {
   name: string;
 };
 
-const API_INT = "http://localhost:3001/interventions";
-const API_TECHNICIENS = "http://localhost:3001/techniciens";
-const API_INCIDENTS = "http://localhost:3001/incidents";
+const API_INT = `${process.env.NEXT_PUBLIC_API_URL}/interventions`;
+const API_TECHNICIENS = `${process.env.NEXT_PUBLIC_API_URL}/techniciens`;
+const API_INCIDENTS = `${process.env.NEXT_PUBLIC_API_URL}/incidents`;
 
 export default function InterventionsAdmin() {
   const [interventions, setInterventions] = useState<Intervention[]>([]);
