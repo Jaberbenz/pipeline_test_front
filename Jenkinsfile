@@ -20,10 +20,13 @@ pipeline {
         stage('Lint') {
             steps {
                 sh '''
-                    docker run --rm \
-                        -v $(pwd):/app \
-                        -w /app \
-                        node:20-alpine sh -c "npm install && npm run lint"
+                    docker build -t lint-$BUILD_NUMBER -f - . << 'EOF'
+FROM node:20-alpine
+WORKDIR /app
+COPY . .
+RUN npm install && npm run lint
+EOF
+                    docker rmi lint-$BUILD_NUMBER || true
                 '''
             }
         }
