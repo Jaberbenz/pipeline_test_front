@@ -23,7 +23,7 @@ type Intervention = {
 };
 
 // Fix default marker icons (Leaflet bug in Next)
-delete (L.Icon.Default.prototype as unknown as { _getIconUrl: string })._getIconUrl;
+delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: string })._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png",
